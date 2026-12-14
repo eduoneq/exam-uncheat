@@ -16,3 +16,10 @@ firmware/esp32-sniffer/sdkconfig.*
 !firmware/esp32-sniffer/sdkconfig.defaults
 firmware/esp32-sniffer/dependencies.lock
 firmware/esp32-sniffer/managed_components/
+
+# KiCad
+hardware/**/*-backups/
+hardware/**/fp-info-cache
+hardware/**/*.kicad_prl
+hardware/**/logs/
+hardware/**/*.lck
