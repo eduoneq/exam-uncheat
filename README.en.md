@@ -48,6 +48,14 @@ The same event format works for a cheap ESP32 board, a BLE sniffer, a monitor-mo
 </p>
 <p align="center"><sub>v0.1 with simulated data. The interface is in Korean. A clue is a prompt to check, not a verdict.</sub></p>
 
+Pick **선명한 화면** (high contrast) from the **화면** menu in the header for white text on black with heavier borders. The choice is saved in the browser, and the console opens in this mode when the operating system's increase-contrast setting is on.
+
+<p align="center">
+  <img src="docs/img/console-high-contrast.png" alt="Proctor console in high-contrast mode on a laptop: white text on black with heavier borders." width="74%">
+  &nbsp;
+  <img src="docs/img/console-high-contrast-mobile.png" alt="Proctor console in high-contrast mode on a phone." width="22%">
+</p>
+
 ## How it works
 
 ```mermaid

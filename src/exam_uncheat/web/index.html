@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>감독관 콘솔 · exam-uncheat</title>
+<script>try{var c=localStorage.getItem("eu-contrast");if(c)document.documentElement.dataset.contrast=c;var z=localStorage.getItem("eu-zoom");if(z)document.documentElement.dataset.zoom=z}catch(e){}</script>
 <style>
 /* Tokens. Color steps follow the public-service palette used across the
    console: primary 5/10/50/60/70, gray 0-90, and four system colors.
@@ -188,6 +189,40 @@ dialog p{color:var(--gray-70)}
 .dlg-act{display:flex;justify-content:flex-end;gap:var(--sp-3);margin-top:var(--sp-9)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
+/* High-contrast mode. The same components swap to a second token layer:
+   black surfaces, white text, lighter accents, thicker focus ring. */
+html[data-contrast="high"]{
+  color-scheme:dark;
+  --primary-5:#0a2463; --primary-10:#0d3285; --primary-20:#1a4bb0; --primary-50:#256ef4; --primary-60:#9cc0ff; --primary-70:#c7dbff;
+  --gray-0:#000000; --gray-5:#16181a; --gray-10:#2b2f33; --gray-20:#464c53; --gray-30:#a2abb3; --gray-50:#d6dadd; --gray-60:#e6e8ea; --gray-70:#eef0f2; --gray-90:#ffffff;
+  --danger-5:#3d0f05; --danger-50:#de3412; --danger-60:#ff8a73; --danger-70:#ffb4a5;
+  --warning-5:#3a2900; --warning-30:#ffc145; --warning-50:#ffd27a;
+  --success-5:#0d2e14; --success-50:#228738; --success-60:#8fdc9f;
+  --info-5:#062d4d; --info-50:#0b78cb; --info-60:#8ccaf7;
+  --focus:0 0 0 .2rem #000,0 0 0 .6rem #ffd400;
+}
+html[data-contrast="high"] .top,html[data-contrast="high"] .panel,html[data-contrast="high"] .list,html[data-contrast="high"] .foot{border-color:var(--gray-50)}
+html[data-contrast="high"] .panel,html[data-contrast="high"] .list{border-width:2px}
+html[data-contrast="high"] .clue{border-top:2px solid var(--gray-30)}
+html[data-contrast="high"] .b-warning{color:#000}
+html[data-contrast="high"] .btn.primary:hover{background:#0b50d0;border-color:#fff}
+html[data-contrast="high"] .btn.primary:active,html[data-contrast="high"] .btn.primary:focus-visible{background:#083891;border-color:#fff}
+html[data-contrast="high"] .btn:disabled{background:var(--gray-10);border-color:var(--gray-30);color:var(--gray-50)}
+html[data-contrast="high"] .btn.secondary{color:#fff;border-color:var(--primary-60)}
+html[data-contrast="high"] .chip[aria-pressed="true"]{color:#fff;border-color:var(--primary-60);border-width:2px}
+html[data-contrast="high"] .steps .n{background:var(--gray-10);color:var(--gray-70);border:1px solid var(--gray-30)}
+html[data-contrast="high"] .steps li.on .n{background:var(--primary-50);color:#fff;border-color:#fff}
+html[data-contrast="high"] .steps li.done .n{background:var(--success-50);color:#fff;border-color:#fff}
+html[data-contrast="high"] .info-panel{border:2px solid var(--primary-60)}
+html[data-contrast="high"] .msg{border:1px solid var(--primary-60)}
+html[data-contrast="high"] .msg.err{border-color:var(--danger-60)}
+html[data-contrast="high"] .skip{background:#fff;color:#000}
+html[data-contrast="high"] .util select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ffffff' stroke-width='1.6'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E")}
+html[data-contrast="high"] input[type=checkbox]{border-color:var(--gray-70)}
+html[data-contrast="high"] .brand .wm path,html[data-contrast="high"] .foot .logo path{fill:#fff}
+html[data-contrast="high"] dialog{background:var(--gray-0);border:2px solid var(--gray-70)}
+html[data-contrast="high"] dialog::backdrop{background:rgba(0,0,0,.8)}
+
 /* responsive: large 1024+, medium 768+, small below */
 @media (max-width:1023px){
   .layout{grid-template-columns:32rem minmax(0,1fr)}
@@ -227,6 +262,8 @@ dialog p{color:var(--gray-70)}
   <div class="util">
     <label for="zoom">글자 크기</label>
     <select id="zoom"><option value="100">보통</option><option value="110">크게</option><option value="130">아주 크게</option></select>
+    <label for="contrast">화면</label>
+    <select id="contrast"><option value="normal">기본 화면</option><option value="high">선명한 화면</option></select>
   </div>
 </div></header>
 
@@ -318,6 +355,11 @@ let FILTER="all",LAST=[],SESSION=null;
 const zoom=$("zoom");
 zoom.value=localStorage.getItem("eu-zoom")||"100";document.documentElement.dataset.zoom=zoom.value;
 zoom.onchange=()=>{document.documentElement.dataset.zoom=zoom.value;localStorage.setItem("eu-zoom",zoom.value)};
+const contrast=$("contrast");
+// No saved choice yet: follow the OS "increase contrast" setting.
+contrast.value=localStorage.getItem("eu-contrast")||(matchMedia("(prefers-contrast: more)").matches||matchMedia("(forced-colors: active)").matches?"high":"normal");
+document.documentElement.dataset.contrast=contrast.value;
+contrast.onchange=()=>{document.documentElement.dataset.contrast=contrast.value;localStorage.setItem("eu-contrast",contrast.value)};
 
 function say(t,err){const m=$("msg");m.textContent=t;m.classList.toggle("err",!!err)}
 async function api(path,body){
